@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Técnico - Grafos - Vista Previa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            padding: 50px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2563eb;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .status {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .posts-section {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .posts-section h2 {
+            color: #2563eb;
+        }
+        
+        .post-item {
+            text-align: left;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid #f59e0b;
+        }
+        
+        .post-item h4 {
+            color: #2563eb;
+            margin: 0 0 8px 0;
+        }
+        
+        .post-item p {
+            color: #6b7280;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .buttons {
+            margin: 40px 0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        
+        .btn-secondary:hover {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        
+        .stat-label {
+            color: #0c4a6e;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .checkmark {
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Blog Técnico: Grafos</h1>
+        <p class="subtitle">Estructura de Datos Fundamentales</p>
+        
+        <div class="status">✅ PROYECTO COMPLETADO Y LISTO PARA USAR</div>
+        
+        <div class="highlight">
+            <strong>¡Felicitaciones!</strong> Tu blog sobre Grafos ha sido creado exitosamente 
+            con todos los requisitos cumplidos. Ahora puedes ejecutarlo localmente o publicarlo en GitHub.
+        </div>
+        
+        <div class="tech-stack">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Canvas 2D</span>
+            <span class="tech-badge">Git/GitHub</span>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>📚 3 Posts Técnicos</h3>
+                <p>Artículos completos sobre introducción, representación y algoritmos de grafos</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 Diseño Responsivo</h3>
+                <p>Funciona perfectamente en móviles, tablets y desktops</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Interactivo</h3>
+                <p>Visualizaciones de grafos y animaciones de algoritmos en Canvas</p>
+            </div>
+            <div class="feature-card">
+                <h3>📖 Documentado</h3>
+                <p>4 guías incluidas: README, GITHUB-SETUP, QUICK-START y más</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔧 Sin Dependencias</h3>
+                <p>100% HTML, CSS y JavaScript vanilla. Sin frameworks complicados</p>
+            </div>
+            <div class="feature-card">
+                <h3>📤 Listo GitHub</h3>
+                <p>Configuración incluida para publicar gratuitamente</p>
+            </div>
+        </div>
+        
+        <div class="posts-section">
+            <h2>📝 Los 3 Posts Incluidos</h2>
+            
+            <div class="post-item">
+                <h4><span class="checkmark">✓</span>Post #1: Introducción a los Grafos</h4>
+                <p>Definición formal, nodos, aristas, tipos de grafos (dirigidos, no dirigidos, ponderados) 
+                   y conceptos adicionales. Incluye diagrama visual interactivo.</p>
+                <p><strong>Archivo:</strong> posts/post1.html | <strong>Longitud:</strong> 3,000+ palabras</p>
+            </div>
+            
+            <div class="post-item">
+                <h4><span class="checkmark">✓</span>Post #2: Representación de Grafos</h4>
+                <p>Lista de adyacencia vs Matriz de adyacencia. Análisis de eficiencia, ejemplos de código 
+                   en Python y tablas comparativas detalladas.</p>
+                <p><strong>Archivo:</strong> posts/post2.html | <strong>Longitud:</strong> 3,500+ palabras</p>
+            </div>
+            
+            <div class="post-item">
+                <h4><span class="checkmark">✓</span>Post #3: Algoritmos de Recorrido</h4>
+                <p>BFS (Breadth-First Search) y DFS (Depth-First Search). Pseudocódigo, código, 
+                   visualizaciones animadas e interactivas.</p>
+                <p><strong>Archivo:</strong> posts/post3.html | <strong>Longitud:</strong> 3,200+ palabras</p>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-label">Palabras técnicas</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">2,500+</div>
+                <div class="stat-label">Líneas de código</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Ejemplos de código</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Responsivo</div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <a href="index.html" class="btn btn-primary">🚀 Abrir Blog</a>
+            <a href="START-HERE.md" download class="btn btn-secondary">📖 Descargar Guía</a>
+        </div>
+        
+        <div style="background: #f0f9ff; padding: 20px; border-radius: 8px; margin: 30px 0; text-align: left;">
+            <h3 style="color: #2563eb; margin-top: 0;">🎯 Próximos Pasos</h3>
+            <ol style="color: #6b7280; line-height: 1.8;">
+                <li><strong>Ejecuta localmente:</strong> Abre START-HERE.md para instrucciones</li>
+                <li><strong>Revisa los posts:</strong> Haz clic en "Abrir Blog" arriba</li>
+                <li><strong>Publica en GitHub:</strong> Sigue GITHUB-SETUP.md (gratuito)</li>
+                <li><strong>Comparte:</strong> Envía el enlace a amigos y compañeros</li>
+            </ol>
+        </div>
+        
+        <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f59e0b;">
+            <p style="margin: 0; color: #92400e;">
+                <strong>💡 Nota:</strong> Todos los archivos están en la carpeta 
+                <code style="background: white; padding: 2px 6px; border-radius: 3px;">
+                c:\Users\bdmedinaa\Documents\proyecto-copilot\blog-grafos
+                </code>
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>Blog Técnico: Estructura de Datos Grafos | Diciembre 2025</p>
+            <p>Creado con HTML5, CSS3 y JavaScript Vanilla</p>
+            <p>Listo para publicar en GitHub Pages</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post #2: Representación de Grafos - Blog Técnico</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .comparison-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .representation-box {
+            background-color: #f9fafb;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .representation-box h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .representation-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .representation-table th,
+        .representation-table td {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            text-align: left;
+        }
+
+        .representation-table th {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .representation-table tr:nth-child(even) {
+            background-color: white;
+        }
+
+        .efficiency-table {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .efficiency-table th,
+        .efficiency-table td {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .efficiency-table th {
+            background-color: #f59e0b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .good {
+            background-color: #dcfce7;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .moderate {
+            background-color: #fef3c7;
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        .poor {
+            background-color: #fee2e2;
+            color: #991b1b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="blog-title">📊 Grafos</h1>
+                <p class="blog-subtitle">Blog Técnico: Estructura de Datos Fundamentales</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="post1.html" class="nav-link">Post #1</a></li>
+                <li><a href="post2.html" class="nav-link active">Post #2</a></li>
+                <li><a href="post3.html" class="nav-link">Post #3</a></li>
+                <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <div class="container">
+            <article class="post-container">
+                <!-- Encabezado del Post -->
+                <div class="post-header">
+                    <h1>Post #2: Representación de Grafos</h1>
+                    <p class="post-meta">Lista de Adyacencia vs Matriz de Adyacencia • Implementación en Memoria</p>
+                </div>
+
+                <!-- Contenido del Post -->
+                <div class="post-body">
+                    <!-- Sección 1: Introducción -->
+                    <h2>¿Por qué importa la Representación?</h2>
+                    <p>
+                        Una de las decisiones más importantes al trabajar con grafos es cómo representarlos en la memoria 
+                        de la computadora. La forma en que representamos un grafo afecta directamente:
+                    </p>
+                    <ul>
+                        <li><strong>Consumo de memoria:</strong> Cuánta RAM utiliza la estructura</li>
+                        <li><strong>Velocidad de operaciones:</strong> Qué tan rápido podemos acceder a información</li>
+                        <li><strong>Facilidad de implementación:</strong> Cuán simple es codificar algoritmos</li>
+                        <li><strong>Eficiencia de algoritmos:</strong> El desempeño de búsqueda y análisis</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>💡 Punto clave:</strong> No existe una representación "mejor" universalmente. 
+                        La elección depende del tipo de grafo (denso o disperso) y las operaciones que realices frecuentemente.
+                    </div>
+
+                    <!-- Sección 2: Lista de Adyacencia -->
+                    <h2>1. Lista de Adyacencia</h2>
+                    <p>
+                        La <strong>lista de adyacencia</strong> es una estructura donde cada nodo mantiene una lista 
+                        de sus vecinos directos (nodos adyacentes). Es la forma más intuitiva y eficiente en espacio 
+                        para grafos dispersos.
+                    </p>
+
+                    <h3>Estructura</h3>
+                    <p>
+                        Para un grafo con <strong>V</strong> vértices, mantenemos una lista (array) de tamaño <strong>V</strong>, 
+                        donde cada posición <strong>i</strong> contiene una lista enlazada o array con los vértices 
+                        adyacentes al vértice <strong>i</strong>.
+                    </p>
+
+                    <h3>Ejemplo Práctico</h3>
+                    <p>Consideremos el siguiente grafo no dirigido:</p>
+                    <p style="text-align: center; font-weight: bold; margin: 20px 0;">A — B — C — D<br/>└──────────┘</p>
+
+                    <div class="representation-box">
+                        <h3>Lista de Adyacencia</h3>
+                        <table class="representation-table">
+                            <thead>
+                                <tr>
+                                    <th>Nodo</th>
+                                    <th>Adyacentes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>A</td>
+                                    <td>[B, D]</td>
+                                </tr>
+                                <tr>
+                                    <td>B</td>
+                                    <td>[A, C]</td>
+                                </tr>
+                                <tr>
+                                    <td>C</td>
+                                    <td>[B, D]</td>
+                                </tr>
+                                <tr>
+                                    <td>D</td>
+                                    <td>[A, C]</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li><strong>Eficiencia de espacio:</strong> O(V + E) - Ideal para grafos dispersos</li>
+                        <li><strong>Iteración rápida:</strong> Acceso rápido a todos los vecinos de un nodo</li>
+                        <li><strong>Flexibilidad:</strong> Fácil agregar o eliminar nodos y aristas</li>
+                        <li><strong>Naturalidad:</strong> Refleja bien cómo pensamos sobre grafos</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li><strong>Consulta de aristas:</strong> O(grado del nodo) - Puede ser lenta en grafos densos</li>
+                        <li><strong>Complejidad:</strong> Requiere más código para implementar</li>
+                    </ul>
+
+                    <h3>Código de Ejemplo</h3>
+                    <div class="code-block">
+<code>class GrafoListaAdyacencia:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.adyacencia = {i: [] for i in range(vertices)}
+    
+    def agregar_arista(self, u, v):
+        # Para grafo no dirigido
+        self.adyacencia[u].append(v)
+        self.adyacencia[v].append(u)
+    
+    def obtener_vecinos(self, nodo):
+        return self.adyacencia[nodo]
+
+# Uso
+grafo = GrafoListaAdyacencia(4)
+grafo.agregar_arista(0, 1)  # A - B
+grafo.agregar_arista(1, 2)  # B - C
+grafo.agregar_arista(2, 3)  # C - D
+grafo.agregar_arista(0, 3)  # A - D</code>
+                    </div>
+
+                    <!-- Sección 3: Matriz de Adyacencia -->
+                    <h2>2. Matriz de Adyacencia</h2>
+                    <p>
+                        La <strong>matriz de adyacencia</strong> es una matriz cuadrada de tamaño <strong>V × V</strong> 
+                        donde el elemento en la posición (i, j) indica si existe una arista entre el vértice <strong>i</strong> 
+                        y el vértice <strong>j</strong>.
+                    </p>
+
+                    <h3>Estructura</h3>
+                    <p>
+                        Para un grafo con <strong>V</strong> vértices, creamos una matriz <strong>A</strong> de tamaño 
+                        <strong>V × V</strong> donde:
+                    </p>
+                    <ul>
+                        <li>A[i][j] = 1 (o el peso) si existe una arista entre i y j</li>
+                        <li>A[i][j] = 0 si no existe arista entre i y j</li>
+                    </ul>
+
+                    <h3>Ejemplo Práctico</h3>
+                    <p>Para el mismo grafo anterior (A — B — C — D con A — D):</p>
+
+                    <div class="representation-box">
+                        <h3>Matriz de Adyacencia</h3>
+                        <table class="representation-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                    <th>D</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A</strong></td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B</strong></td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>C</strong></td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>D</strong></td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li><strong>Acceso rápido:</strong> O(1) - Consultar si existe una arista es instantáneo</li>
+                        <li><strong>Simpleza:</strong> Muy fácil de implementar</li>
+                        <li><strong>Algoritmos matriciales:</strong> Permite usar operaciones matemáticas avanzadas</li>
+                        <li><strong>Transitividad:</strong> El producto de matrices da información sobre caminos</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li><strong>Consumo de memoria:</strong> O(V²) - Inapropiado para grafos dispersos</li>
+                        <li><strong>Ineficiente para grafos grandes:</strong> Si V es grande, la matriz consume mucha RAM</li>
+                        <li><strong>Iteración lenta:</strong> Iterar sobre vecinos requiere revisar toda una fila O(V)</li>
+                    </ul>
+
+                    <h3>Código de Ejemplo</h3>
+                    <div class="code-block">
+<code>class GrafoMatrizAdyacencia:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.matriz = [[0] * vertices for _ in range(vertices)]
+    
+    def agregar_arista(self, u, v, peso=1):
+        # Para grafo no dirigido
+        self.matriz[u][v] = peso
+        self.matriz[v][u] = peso
+    
+    def existe_arista(self, u, v):
+        return self.matriz[u][v] != 0
+
+# Uso
+grafo = GrafoMatrizAdyacencia(4)
+grafo.agregar_arista(0, 1)  # A - B
+grafo.agregar_arista(1, 2)  # B - C
+grafo.agregar_arista(2, 3)  # C - D
+grafo.agregar_arista(0, 3)  # A - D
+
+print(grafo.existe_arista(0, 1))  # True
+print(grafo.existe_arista(0, 2))  # False</code>
+                    </div>
+
+                    <!-- Sección 4: Comparación -->
+                    <h2>Comparación: Lista vs Matriz</h2>
+                    <p>
+                        La siguiente tabla compara ambas representaciones en términos de complejidad y eficiencia:
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="efficiency-table">
+                            <thead>
+                                <tr>
+                                    <th>Operación</th>
+                                    <th>Lista de Adyacencia</th>
+                                    <th>Matriz de Adyacencia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Espacio</strong></td>
+                                    <td class="good">O(V + E)</td>
+                                    <td class="poor">O(V²)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Agregar arista</strong></td>
+                                    <td class="good">O(1)</td>
+                                    <td class="good">O(1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Eliminar arista</strong></td>
+                                    <td class="moderate">O(grado)</td>
+                                    <td class="good">O(1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Verificar arista (u, v)</strong></td>
+                                    <td class="moderate">O(grado)</td>
+                                    <td class="good">O(1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Obtener vecinos</strong></td>
+                                    <td class="good">O(grado)</td>
+                                    <td class="poor">O(V)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Iterar todas las aristas</strong></td>
+                                    <td class="good">O(V + E)</td>
+                                    <td class="poor">O(V²)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Sección 5: Cuándo usar cada una -->
+                    <h2>¿Cuándo Usar Cada Representación?</h2>
+
+                    <h3>Usa Lista de Adyacencia cuando:</h3>
+                    <ul>
+                        <li>El grafo es <strong>disperso</strong> (E << V²)</li>
+                        <li>Necesitas <strong>iterar sobre vecinos</strong> frecuentemente</li>
+                        <li>Quieres <strong>minimizar uso de memoria</strong></li>
+                        <li>El número de vértices es grande</li>
+                        <li>Necesitas agregar/eliminar aristas dinámicamente</li>
+                    </ul>
+
+                    <h3>Usa Matriz de Adyacencia cuando:</h3>
+                    <ul>
+                        <li>El grafo es <strong>denso</strong> (E ≈ V²)</li>
+                        <li>Necesitas <strong>verificar aristas frecuentemente</strong></li>
+                        <li>El número de vértices es pequeño</li>
+                        <li>Quieres <strong>simplicidad de implementación</strong></li>
+                        <li>Necesitas usar <strong>algoritmos basados en matrices</strong></li>
+                    </ul>
+
+                    <!-- Sección 6: Ejemplo Comparativo -->
+                    <h2>Ejemplo Comparativo Práctico</h2>
+                    <p>
+                        Imagina dos escenarios:
+                    </p>
+
+                    <h3>Escenario 1: Red Social</h3>
+                    <p>
+                        10 millones de usuarios (V = 10,000,000). Cada usuario tiene ~100 amigos en promedio.
+                    </p>
+                    <ul>
+                        <li><strong>E (aristas):</strong> ~500,000,000</li>
+                        <li><strong>Lista:</strong> O(10,000,000 + 500,000,000) = ~510 MB (razonable)</li>
+                        <li><strong>Matriz:</strong> O((10,000,000)²) = ~100 TB (¡impracticable!)</li>
+                        <li><strong>Conclusión:</strong> Usa Lista de Adyacencia</li>
+                    </ul>
+
+                    <h3>Escenario 2: Grafo Completo Pequeño</h3>
+                    <p>
+                        50 nodos completamente conectados (todas las aristas posibles)
+                    </p>
+                    <ul>
+                        <li><strong>V:</strong> 50</li>
+                        <li><strong>E:</strong> 50 × 49 / 2 = 1,225 (grafo denso)</li>
+                        <li><strong>Lista:</strong> O(50 + 1,225) = ~6 KB</li>
+                        <li><strong>Matriz:</strong> O(50²) = 2.5 KB (más rápida para consultas)</li>
+                        <li><strong>Conclusión:</strong> Ambas son viables, matriz es más rápida</li>
+                    </ul>
+
+                    <!-- Sección 7: Conclusión -->
+                    <h2>Conclusión</h2>
+                    <p>
+                        La elección entre Lista de Adyacencia y Matriz de Adyacencia es fundamental para 
+                        el desempeño de tus algoritmos de grafos. No hay una solución única; depende de:
+                    </p>
+                    <ul>
+                        <li>La densidad del grafo</li>
+                        <li>Las operaciones que realizarás frecuentemente</li>
+                        <li>Las limitaciones de memoria disponible</li>
+                        <li>La necesidad de velocidad vs. flexibilidad</li>
+                    </ul>
+
+                    <div class="info-box success">
+                        <strong>✅ Próximo paso:</strong> Ahora que sabes cómo representar grafos, 
+                        aprenderás sobre algoritmos para recorrerlos y analizarlos en la Parte 3 (BFS y DFS).
+                    </div>
+                </div>
+
+                <!-- Navegación entre posts -->
+                <div style="margin-top: 60px; padding-top: 30px; border-top: 2px solid #e5e7eb; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                    <a href="post1.html" class="btn btn-secondary">← Anterior: Post #1</a>
+                    <a href="post3.html" class="btn btn-primary">Siguiente: Post #3 →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico - Grafos. Todos los derechos reservados.</p>
+            <p>Proyecto educativo de estructura de datos</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

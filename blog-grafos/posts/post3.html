@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post #3: Algoritmos de Recorrido (BFS y DFS) - Blog Técnico</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .algorithm-section {
+            background-color: #f9fafb;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #2563eb;
+        }
+
+        .algorithm-section.dfs {
+            border-left-color: #10b981;
+        }
+
+        .visualization-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .visualization-box {
+            background-color: white;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 20px;
+            min-width: 300px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .control-btn:hover {
+            background-color: #1e40af;
+        }
+
+        .control-btn.secondary {
+            background-color: #10b981;
+        }
+
+        .control-btn.secondary:hover {
+            background-color: #059669;
+        }
+
+        .output-box {
+            background-color: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            min-height: 60px;
+            overflow-y: auto;
+            max-height: 200px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            background-color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .comparison-card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .comparison-card.dfs h3 {
+            color: #10b981;
+        }
+
+        .legend {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #1e40af;
+        }
+
+        .legend-color.processing {
+            background-color: #f59e0b;
+        }
+
+        .legend-color.visited {
+            background-color: #10b981;
+        }
+
+        .legend-color.unvisited {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="blog-title">📊 Grafos</h1>
+                <p class="blog-subtitle">Blog Técnico: Estructura de Datos Fundamentales</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="post1.html" class="nav-link">Post #1</a></li>
+                <li><a href="post2.html" class="nav-link">Post #2</a></li>
+                <li><a href="post3.html" class="nav-link active">Post #3</a></li>
+                <li><a href="../index.html#about" class="nav-link">Sobre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <div class="container">
+            <article class="post-container">
+                <!-- Encabezado del Post -->
+                <div class="post-header">
+                    <h1>Post #3: Algoritmos Fundamentales de Recorrido</h1>
+                    <p class="post-meta">BFS (Búsqueda por Amplitud) vs DFS (Búsqueda por Profundidad)</p>
+                </div>
+
+                <!-- Contenido del Post -->
+                <div class="post-body">
+                    <!-- Sección 1: Introducción -->
+                    <h2>Introducción al Recorrido de Grafos</h2>
+                    <p>
+                        El <strong>recorrido de un grafo</strong> es el proceso de visitar todos los nodos de un grafo 
+                        exactamente una vez. Es una operación fundamental que forma la base de muchos otros algoritmos 
+                        de grafos como búsqueda de caminos, detección de ciclos, y análisis de conectividad.
+                    </p>
+                    <p>
+                        Existen dos estrategias principales para recorrer un grafo:
+                    </p>
+                    <ol>
+                        <li><strong>Búsqueda por Amplitud (BFS):</strong> Explora nivel por nivel</li>
+                        <li><strong>Búsqueda por Profundidad (DFS):</strong> Explora a lo más profundo posible</li>
+                    </ol>
+
+                    <div class="info-box">
+                        <strong>💡 Nota:</strong> Ambos algoritmos tienen aplicaciones importantes. 
+                        La elección depende del problema específico que intentes resolver.
+                    </div>
+
+                    <!-- Sección 2: BFS -->
+                    <h2>Búsqueda por Amplitud (BFS - Breadth-First Search)</h2>
+
+                    <h3>¿Qué es BFS?</h3>
+                    <p>
+                        <strong>BFS</strong> es un algoritmo que recorre el grafo explorando todos los nodos 
+                        a una "distancia" k antes de explorar nodos a distancia k+1. Es como explorar en ondas 
+                        desde un nodo inicial hacia afuera.
+                    </p>
+
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Usa una <strong>cola (queue)</strong> para mantener el orden de visita</li>
+                        <li>Explora nodos por <strong>niveles</strong></li>
+                        <li>Encuentra el <strong>camino más corto</strong> en grafos no ponderados</li>
+                        <li>Completamente <strong>iterativo</strong> (no requiere recursión)</li>
+                    </ul>
+
+                    <h3>Pseudo-código</h3>
+                    <div class="code-block">
+<code>BFS(grafo, nodo_inicio):
+    cola = nueva Cola()
+    visitados = conjunto vacío
+    
+    cola.encolar(nodo_inicio)
+    visitados.agregar(nodo_inicio)
+    
+    mientras cola no está vacía:
+        nodo_actual = cola.desencolar()
+        procesar(nodo_actual)
+        
+        para cada vecino en nodo_actual.vecinos():
+            si vecino no está en visitados:
+                visitados.agregar(vecino)
+                cola.encolar(vecino)</code>
+                    </div>
+
+                    <h3>Código de Ejemplo (Python)</h3>
+                    <div class="code-block">
+<code>from collections import deque
+
+def bfs(grafo, inicio):
+    visitados = set()
+    cola = deque([inicio])
+    visitados.add(inicio)
+    resultado = []
+    
+    while cola:
+        nodo = cola.popleft()
+        resultado.append(nodo)
+        
+        for vecino in grafo[nodo]:
+            if vecino not in visitados:
+                visitados.add(vecino)
+                cola.append(vecino)
+    
+    return resultado
+
+# Ejemplo
+grafo = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A', 'D'],
+    'D': ['B', 'C']
+}
+
+print(bfs(grafo, 'A'))  # ['A', 'B', 'C', 'D']</code>
+                    </div>
+
+                    <h3>Complejidad</h3>
+                    <ul>
+                        <li><strong>Tiempo:</strong> O(V + E) donde V es vertices y E es aristas</li>
+                        <li><strong>Espacio:</strong> O(V) para la cola y el conjunto de visitados</li>
+                    </ul>
+
+                    <h3>Aplicaciones de BFS</h3>
+                    <ul>
+                        <li>Encontrar el <strong>camino más corto</strong> en grafos no ponderados</li>
+                        <li><strong>Análisis de redes</strong> por niveles</li>
+                        <li><strong>Pruebas de bipartición</strong> (colorear grafo con 2 colores)</li>
+                        <li><strong>Broadcasting</strong> en redes de computadoras</li>
+                        <li><strong>Búsqueda de amplitud</strong> en juegos (ajedrez, etc.)</li>
+                    </ul>
+
+                    <!-- Sección 3: DFS -->
+                    <h2>Búsqueda por Profundidad (DFS - Depth-First Search)</h2>
+
+                    <h3>¿Qué es DFS?</h3>
+                    <p>
+                        <strong>DFS</strong> es un algoritmo que recorre el grafo explorando tan profundamente 
+                        como es posible antes de retroceder. Es como explorar un árbol de forma vertical, 
+                        yendo lo más lejos posible antes de volver atrás.
+                    </p>
+
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Usa una <strong>pila (stack)</strong> para mantener el orden de visita</li>
+                        <li>Explora nodos <strong>profundamente</strong> antes de cambiar de rama</li>
+                        <li>Puede implementarse <strong>recursivamente</strong> o con pila explícita</li>
+                        <li>Útil para detectar <strong>ciclos</strong> y componentes fuertemente conexas</li>
+                    </ul>
+
+                    <h3>Pseudo-código</h3>
+                    <div class="code-block">
+<code>DFS(grafo, nodo_inicio):
+    visitados = conjunto vacío
+    
+    función dfs_auxiliar(nodo):
+        visitados.agregar(nodo)
+        procesar(nodo)
+        
+        para cada vecino en nodo.vecinos():
+            si vecino no está en visitados:
+                dfs_auxiliar(vecino)
+    
+    dfs_auxiliar(nodo_inicio)</code>
+                    </div>
+
+                    <h3>Código de Ejemplo (Python)</h3>
+                    <div class="code-block">
+<code>def dfs(grafo, inicio):
+    visitados = set()
+    resultado = []
+    
+    def dfs_auxiliar(nodo):
+        visitados.add(nodo)
+        resultado.append(nodo)
+        
+        for vecino in grafo[nodo]:
+            if vecino not in visitados:
+                dfs_auxiliar(vecino)
+    
+    dfs_auxiliar(inicio)
+    return resultado
+
+# Ejemplo
+grafo = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D'],
+    'C': ['A', 'D'],
+    'D': ['B', 'C']
+}
+
+print(dfs(grafo, 'A'))  # ['A', 'B', 'D', 'C']</code>
+                    </div>
+
+                    <h3>Complejidad</h3>
+                    <ul>
+                        <li><strong>Tiempo:</strong> O(V + E) igual que BFS</li>
+                        <li><strong>Espacio:</strong> O(V) para la pila/stack de recursión</li>
+                    </ul>
+
+                    <h3>Aplicaciones de DFS</h3>
+                    <ul>
+                        <li><strong>Detección de ciclos</strong> en un grafo</li>
+                        <li><strong>Ordenamiento topológico</strong> de un grafo acíclico</li>
+                        <li><strong>Componentes fuertemente conexas</strong> (algoritmos de Kosaraju y Tarjan)</li>
+                        <li><strong>Búsqueda de puntos de articulación</strong> y puentes en grafos</li>
+                        <li><strong>Maze solving</strong> y problemas de laberinto</li>
+                    </ul>
+
+                    <!-- Sección 4: Comparación Visual -->
+                    <h2>Comparación Visual: BFS vs DFS</h2>
+                    <p>
+                        Considera el siguiente grafo y cómo BFS y DFS lo recorren de manera diferente:
+                    </p>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color unvisited"></div>
+                            <span>Sin visitar</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color processing"></div>
+                            <span>Procesando</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color visited"></div>
+                            <span>Visitado</span>
+                        </div>
+                    </div>
+
+                    <div class="visualization-container">
+                        <div class="visualization-box">
+                            <h3 style="color: #2563eb; text-align: center; margin-bottom: 15px;">BFS (Breadth-First)</h3>
+                            <canvas id="bfsCanvas" style="border: 1px solid #e5e7eb; border-radius: 4px;"></canvas>
+                            <div class="controls">
+                                <button class="control-btn" onclick="startBFS()">▶ Iniciar BFS</button>
+                                <button class="control-btn" onclick="resetBFS()">↻ Reiniciar</button>
+                            </div>
+                            <div class="output-box" id="bfsOutput">Presiona "Iniciar BFS" para visualizar</div>
+                        </div>
+
+                        <div class="visualization-box">
+                            <h3 style="color: #10b981; text-align: center; margin-bottom: 15px;">DFS (Depth-First)</h3>
+                            <canvas id="dfsCanvas" style="border: 1px solid #e5e7eb; border-radius: 4px;"></canvas>
+                            <div class="controls">
+                                <button class="control-btn secondary" onclick="startDFS()">▶ Iniciar DFS</button>
+                                <button class="control-btn secondary" onclick="resetDFS()">↻ Reiniciar</button>
+                            </div>
+                            <div class="output-box" id="dfsOutput">Presiona "Iniciar DFS" para visualizar</div>
+                        </div>
+                    </div>
+
+                    <!-- Sección 5: Tabla Comparativa -->
+                    <h2>Tabla Comparativa</h2>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Aspecto</th>
+                                    <th>BFS</th>
+                                    <th>DFS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Estrategia</strong></td>
+                                    <td>Amplitud (por niveles)</td>
+                                    <td>Profundidad (hasta el fondo)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Estructura de datos</strong></td>
+                                    <td>Cola (FIFO)</td>
+                                    <td>Pila (LIFO) o Recursión</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Complejidad temporal</strong></td>
+                                    <td>O(V + E)</td>
+                                    <td>O(V + E)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Complejidad espacial</strong></td>
+                                    <td>O(V)</td>
+                                    <td>O(V)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Camino más corto</strong></td>
+                                    <td>✓ (sin pesos)</td>
+                                    <td>✗</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Detección de ciclos</strong></td>
+                                    <td>✓</td>
+                                    <td>✓ (mejor)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Topología</strong></td>
+                                    <td>✗</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Componentes fuertemente conexas</strong></td>
+                                    <td>✗</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Implementación</strong></td>
+                                    <td>Iterativa</td>
+                                    <td>Recursiva o Iterativa</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Facilidad</strong></td>
+                                    <td>Media</td>
+                                    <td>Alta (especialmente recursiva)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Sección 6: Ejemplos Prácticos -->
+                    <h2>Ejemplo Práctico: Encontrar Componentes Conexas</h2>
+                    <p>
+                        Un caso de uso importante es identificar si un grafo está completamente conexo o tiene múltiples 
+                        componentes desconectadas. Aquí usamos DFS:
+                    </p>
+
+                    <div class="code-block">
+<code>def encontrar_componentes_conexas(grafo):
+    visitados = set()
+    componentes = []
+    
+    def dfs(nodo, componente):
+        visitados.add(nodo)
+        componente.append(nodo)
+        
+        for vecino in grafo[nodo]:
+            if vecino not in visitados:
+                dfs(vecino, componente)
+    
+    for nodo in grafo:
+        if nodo not in visitados:
+            componente = []
+            dfs(nodo, componente)
+            componentes.append(componente)
+    
+    return componentes
+
+# Grafo con 2 componentes desconectadas
+grafo = {
+    'A': ['B'],
+    'B': ['A'],
+    'C': ['D'],
+    'D': ['C'],
+    'E': []
+}
+
+print(encontrar_componentes_conexas(grafo))
+# [['A', 'B'], ['C', 'D'], ['E']]</code>
+                    </div>
+
+                    <!-- Sección 7: Conclusión -->
+                    <h2>Conclusión</h2>
+                    <p>
+                        BFS y DFS son dos algoritmos fundamentales para trabajar con grafos. Aunque ambos tienen la misma 
+                        complejidad temporal (O(V + E)), sus características diferentes los hacen apropiados para diferentes 
+                        problemas:
+                    </p>
+                    <ul>
+                        <li><strong>Elige BFS</strong> cuando necesites encontrar caminos más cortos o analizar la estructura 
+                        del grafo por niveles</li>
+                        <li><strong>Elige DFS</strong> cuando necesites detectar ciclos, ordenamiento topológico o analizar 
+                        componentes fuertemente conexas</li>
+                    </ul>
+
+                    <div class="info-box success">
+                        <strong>✅ ¡Felicidades!</strong> Has completado los tres artículos fundamentales sobre grafos. 
+                        Ahora tienes los conocimientos base para explorar algoritmos más avanzados como Dijkstra, Floyd-Warshall, 
+                        y algoritmos de flujo máximo.
+                    </div>
+                </div>
+
+                <!-- Navegación entre posts -->
+                <div style="margin-top: 60px; padding-top: 30px; border-top: 2px solid #e5e7eb; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+                    <a href="post2.html" class="btn btn-secondary">← Anterior: Post #2</a>
+                    <a href="../index.html" class="btn btn-primary">Volver al Inicio →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico - Grafos. Todos los derechos reservados.</p>
+            <p>Proyecto educativo de estructura de datos</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // Configuración de grafos para visualización
+        const nodes = ['A', 'B', 'C', 'D', 'E'];
+        const edges = [
+            ['A', 'B'], ['A', 'C'],
+            ['B', 'D'],
+            ['C', 'D'], ['C', 'E'],
+            ['D', 'E']
+        ];
+
+        // Crear lista de adyacencia
+        const adjList = {
+            'A': ['B', 'C'],
+            'B': ['A', 'D'],
+            'C': ['A', 'D', 'E'],
+            'D': ['B', 'C', 'E'],
+            'E': ['C', 'D']
+        };
+
+        let bfsVisualizer, dfsVisualizer;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar visualizadores
+            bfsVisualizer = new AlgorithmVisualizer('bfsCanvas', nodes, edges);
+            dfsVisualizer = new AlgorithmVisualizer('dfsCanvas', nodes, edges);
+        });
+
+        // Funciones para BFS
+        async function startBFS() {
+            document.getElementById('bfsOutput').innerHTML = 'BFS iniciado: ';
+            const output = document.getElementById('bfsOutput');
+            const visited = new Set();
+            const queue = ['A'];
+            visited.add('A');
+            output.innerHTML = 'Cola: [A]<br>Visitados: [A]';
+            
+            while (queue.length > 0) {
+                const node = queue.shift();
+                bfsVisualizer.draw(visited, node);
+                
+                output.innerHTML += `<br>Procesando: ${node}`;
+                
+                await new Promise(r => setTimeout(r, 800));
+                
+                const neighbors = adjList[node];
+                for (const neighbor of neighbors) {
+                    if (!visited.has(neighbor)) {
+                        visited.add(neighbor);
+                        queue.push(neighbor);
+                    }
+                }
+                
+                output.innerHTML += `<br>Cola: [${queue.join(', ')}] | Visitados: [${Array.from(visited).join(', ')}]`;
+            }
+            
+            bfsVisualizer.draw(visited, null);
+            output.innerHTML += '<br><strong>✓ BFS completado</strong>';
+        }
+
+        function resetBFS() {
+            bfsVisualizer.draw(new Set(), null);
+            document.getElementById('bfsOutput').innerHTML = 'Presiona "Iniciar BFS" para visualizar';
+        }
+
+        // Funciones para DFS
+        async function startDFS() {
+            document.getElementById('dfsOutput').innerHTML = 'DFS iniciado: ';
+            const output = document.getElementById('dfsOutput');
+            const visited = new Set();
+            
+            async function dfsHelper(node) {
+                visited.add(node);
+                dfsVisualizer.draw(visited, node);
+                output.innerHTML = `Visitados: [${Array.from(visited).join(', ')}]<br>Procesando: ${node}`;
+                
+                await new Promise(r => setTimeout(r, 800));
+                
+                const neighbors = adjList[node];
+                for (const neighbor of neighbors) {
+                    if (!visited.has(neighbor)) {
+                        await dfsHelper(neighbor);
+                    }
+                }
+            }
+            
+            await dfsHelper('A');
+            dfsVisualizer.draw(visited, null);
+            output.innerHTML += '<br><strong>✓ DFS completado</strong>';
+        }
+
+        function resetDFS() {
+            dfsVisualizer.draw(new Set(), null);
+            document.getElementById('dfsOutput').innerHTML = 'Presiona "Iniciar DFS" para visualizar';
+        }
+    </script>
+</body>
+</html>
